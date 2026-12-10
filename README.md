@@ -12,6 +12,28 @@
 
 In this article, we will learn how to implement a web scraper in Excel with Web Query. We will first explore the basics of Excel Web Scraping. After that, we will also write an excel scraper using Web Query to retrieve data into excel. So, let’s get started.
 
+- [What is a web query in Excel?](#what-is-a-web-query-in-excel)
+- [How web scraping in Excel works](#how-web-scraping-in-excel-works)
+- [How to scrape website data using Excel web queries](#how-to-scrape-website-data-using-excel-web-queries)
+- [How to Update and Refresh Data](#how-to-update-and-refresh-data)
+- [Configure Automatic Refresh from Properties](#configure-automatic-refresh-from-properties)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is a web query in Excel?
+
+A web query is Excel's built-in way of pulling a table off a web page into a worksheet without any
+code. You give it a URL, Excel loads the page, lists the tables it found, and you pick one; the data
+lands in cells you can refresh later.
+
+It suits a specific shape of job — a public page, a real HTML table, a figure you want to re-check
+rather than collect once. It is not a scraper: there is no login, no pagination, no interaction with
+the page, and no way to route the request. This guide walks the query end to end and is honest about
+where that line falls.
+
 ## How web scraping in Excel works
 
 Microsoft Excel has a powerful built-in feature to extract data from websites. It is called `Web Query`.  Web Query allows users to perform web scraping and collect data from the Internet automatically or with a few button clicks. If your target website contains a static table and you have a computer running Microsoft Excel with an active Internet connection, you are good to go!
@@ -135,3 +157,62 @@ Let’s revisit what we’ve learned so far. Web Query makes web data extraction
 Before wrapping it up, We must take note of a few things. Web Query is not suitable for developing custom sophisticated web scrapers. For example, web scrapers that require login, interaction with button or web elements, proxy integration to do a large-scale scraping, etc. are almost impossible to accomplish using Web Query.
 
 In such cases, we have multiple alternatives such as developing Web Scraper using Python, Javascript or Go. Especially, Python Programming language is popular for developing Large Scale Cross Platform web scrapers. Google App Script and Google spreadsheet combination can be another option.  Last but not least, we can also use VBA script to interact with websites from Excel however, it is not as flexible as the other options that we’ve mentioned earlier.
+
+## Practical use cases
+
+| Use case | Why a web query fits |
+| --- | --- |
+| A published table you re-check weekly | Refresh in place, no code to maintain |
+| Exchange rates or reference figures | A single cell range, updated on open |
+| Quick ad-hoc analysis | Data lands directly where the formulas already are |
+| Sharing with non-developers | The workbook is the whole tool |
+| Prototyping before writing a scraper | Confirms the data is in the HTML at all |
+| Anything paginated or behind a login | Out of scope — use a scripted scraper instead |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=web-scraping-excel-web-query&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Can Excel scrape any website?
+
+No. It reads HTML tables from a page it can load. Content drawn by JavaScript after load, data
+behind a login, and anything spread over several pages are all outside what a web query does.
+
+### Why does my query return no tables?
+
+Because the page has none in its markup — a grid styled with `div` elements is not an HTML table,
+however much it looks like one.
+
+### How do I refresh the data automatically?
+
+Set the refresh interval in the query's Properties, as the last section shows, or refresh on
+workbook open.
+
+### Is this better than Google Sheets' IMPORTHTML?
+
+They solve the same problem. Sheets is easier to share; Excel handles larger result sets and
+scheduled refresh better.
+
+### When should I move to a real scraper?
+
+When you need more than one page, a field that is not in a table, or requests that keep working at
+volume.
+
+## Learn more
+
+- [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-scraping-excel-web-query&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=web-scraping-excel-web-query&groupid=877)
+- [Integrations and code examples](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=web-scraping-excel-web-query&groupid=877)
+- [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-scraping-excel-web-query&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-scraping-excel-web-query&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
